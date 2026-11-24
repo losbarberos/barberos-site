@@ -5,7 +5,7 @@ type Props = {
   children?: ReactNode;
 };
 const BarFormErrorContainer = ({ id, children }: Props) => (
-  <div id={id} className="mb-2 text-red-500 text-sm">
+  <div id={id} className="mb-2 text-brand-red text-sm">
     {children}
   </div>
 );
