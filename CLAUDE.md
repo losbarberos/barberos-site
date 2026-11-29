@@ -93,8 +93,8 @@ checks pull requests and `main`.
 - Keep `lint`, `test`, `typecheck` (`build` runs it), `build` and `format:check` green before proposing a commit.
 - The **CI** workflow (`.github/workflows/ci.yml`) runs `lint`, `test`, `typecheck` and `build` (one step each, through
   `nx run-many`) on every pull request and every push to `main`. It does not run `format:check`. It uses the Nx Cloud
-  remote cache: the `NX_CLOUD_ACCESS_TOKEN` repository secret when set, else the token committed in `nx.json`
-  (public and read-write: it should be replaced by a read-only one).
+  remote cache through the `NX_CLOUD_ACCESS_TOKEN` repository secret, which fork PRs do not get. Never commit an Nx Cloud
+  access token.
 - Update a PR branch by rebasing on `origin/main` and `git push --force-with-lease`; never merge `main` into it.
 - Delegate to the subagents of `.claude/agents/` to keep the main context small:
   - **Run the checks** — the `check-runner` agent runs the Nx targets and returns only the failures, telling new
