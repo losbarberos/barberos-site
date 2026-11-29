@@ -7,6 +7,10 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
 
+    env:
+      # No Nx Cloud token here: build without the remote cache.
+      NX_NO_CLOUD: 'true'
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v2
