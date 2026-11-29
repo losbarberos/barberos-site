@@ -10,6 +10,8 @@ targetPort = 3000
 [build.environment]
 # set TERM variable for terminal output
 TERM = "xterm"
+# no Nx Cloud token here: build without the remote cache
+NX_NO_CLOUD = "true"
 
 [[plugins]]
 package = "@netlify/plugin-local-install-core"
