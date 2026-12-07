@@ -33,15 +33,15 @@ function Page() {
       <p>Le Directeur de la publication est Loïc Barbier.</p>
       <h2 className="article-title">ARTICLE 2 : L’hébergeur</h2>
       <p>
-        L’hébergeur du site <a href="https://barberos.fr">barberos.fr</a> est la Société Google, dont le siège social est situé à :
+        L’hébergeur du site <a href="https://barberos.fr">barberos.fr</a> est la Société Netlify, Inc., dont le siège social est situé à :
       </p>
       <blockquote>
         <p>
-          Mountain View
+          Netlify, Inc.
           <br />
-          1600 Amphitheatre Parkway
+          101 2nd Street
           <br />
-          Mountain View, CA 94043
+          San Francisco, CA 94105
           <br />
           États-Unis
         </p>
