@@ -1,3 +1,4 @@
+import { pageHead } from '@/services/seo';
 import { ErrorMessage, Form, Formik, useFormikContext } from 'formik';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import BarTextfield from '@/components/bar-textfield';
@@ -46,7 +47,13 @@ function FormSubmitEffects({ onSubmitStart }: { onSubmitStart: () => void }) {
 }
 
 export const Route = createFileRoute('/contact')({
-  head: () => ({ meta: [{ title: 'Barberos — Contact' }] }),
+  head: () =>
+    pageHead({
+      path: '/contact',
+      title: 'Barberos — Contact',
+      description:
+        'Contactez Barberos pour votre projet de site ou d’application Web : formulaire de contact, adresse, téléphone et e-mail.',
+    }),
   component: Page,
 });
 

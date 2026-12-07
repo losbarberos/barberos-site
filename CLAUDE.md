@@ -31,6 +31,10 @@ registry), Node 22 (`.nvmrc`, read by CI and Netlify; TanStack Start needs Node 
     unknown client-side URLs and pre-rendered to `404.html`, which Netlify serves for any missing path.
   - `src/components/` — shared UI, one component per file named `bar-*.tsx` (`BarHeader`, `BarMenu`, `BarButton`…).
     The menu is `bar-menu.tsx`, the footer links are in `bar-footer.tsx`: update both when adding a page.
+  - `src/services/seo.ts` — `SITE_URL` and `pageHead()`, which every route uses in its `head()` for its title,
+    description, canonical link (with a trailing slash: Netlify redirects `/about` to `/about/`) and Open Graph tags.
+    `vite.config.mts` generates `sitemap.xml` from its `pages` list (without the `running-course-v1/*` policies);
+    `public/robots.txt` points to it.
   - `src/services/contact.ts` — the contact form sends the message from the browser through EmailJS. Its IDs are
     public client identifiers; do not copy them elsewhere.
   - `public/images`, `public/icons` — SVG assets, served as is and referenced by URL (`<img src="/icons/…">`).
@@ -44,8 +48,8 @@ registry), Node 22 (`.nvmrc`, read by CI and Netlify; TanStack Start needs Node 
   (`apps/barberos-site/tsconfig.json`, resolved by Vite and mapped in `jest.config.ts`).
 - Components are rendered at build time, then hydrated in the browser: use browser APIs only in effects or event
   handlers. Internal links use `Link` from `@tanstack/react-router` with an absolute `to`.
-- Every route sets a `title` of the form `Barberos — <Page>` in its `head()` (`src/routes/__root.tsx` sets the
-  default title and description).
+- Every route except `404.tsx` (`noindex`, no canonical) sets its `head()` with `pageHead()` (`@/services/seo`): a
+  `title` of the form `Barberos — <Page>` and its own description (`src/routes/__root.tsx` sets the defaults).
 - Layout with Tailwind utilities, mobile first (`md:` breakpoint for desktop); the content column is
   `max-w-screen-md`. Check a new or changed page at 360 px and at desktop width.
 - Images need a meaningful French `alt`. Form fields need a label.

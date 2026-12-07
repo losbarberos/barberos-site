@@ -1,7 +1,13 @@
+import { pageHead } from '@/services/seo';
 import { createFileRoute } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/legal-mentions')({
-  head: () => ({ meta: [{ title: 'Barberos — Mentions légales' }] }),
+  head: () =>
+    pageHead({
+      path: '/legal-mentions',
+      title: 'Barberos — Mentions légales',
+      description: 'Mentions légales du site barberos.fr, édité par la société Barberos SARL.',
+    }),
   component: Page,
 });
 

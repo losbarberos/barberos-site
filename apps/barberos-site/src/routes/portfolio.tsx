@@ -1,10 +1,17 @@
+import { pageHead } from '@/services/seo';
 import { createFileRoute } from '@tanstack/react-router';
 import { BsApple, BsGooglePlay } from 'react-icons/bs';
 import { MdOutlineDesktopMac } from 'react-icons/md';
 import React from 'react';
 
 export const Route = createFileRoute('/portfolio')({
-  head: () => ({ meta: [{ title: 'Barberos — Portfolio' }] }),
+  head: () =>
+    pageHead({
+      path: '/portfolio',
+      title: 'Barberos — Portfolio',
+      description:
+        'Les applications conçues par Barberos : BARberos (le bar à la maison), Suivi Croissance, Geo Quiz et Kwitteo (notes de frais des associations).',
+    }),
   component: Page,
 });
 
