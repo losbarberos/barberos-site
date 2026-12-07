@@ -1,6 +1,34 @@
+import { pageHead, SITE_URL } from '@/services/seo';
 import { createFileRoute } from '@tanstack/react-router';
 
+const head = pageHead({
+  path: '/',
+  title: 'Barberos — Conception d’applications et sites Web',
+  description:
+    'Barberos conçoit des applications Web complexes et performantes : sites vitrines, landing pages, CRM, ERP. Un accompagnement sur-mesure.',
+});
+
+// Structured data describing the company, read by search engines.
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Barberos',
+  legalName: 'Barberos SARL',
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/images/barberos.svg`,
+  email: 'contact@barberos.fr',
+  telephone: '+33 7 80 98 40 00',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '21 rue Charles Martel',
+    postalCode: '54250',
+    addressLocality: 'Champigneulles',
+    addressCountry: 'FR',
+  },
+};
+
 export const Route = createFileRoute('/')({
+  head: () => ({ ...head, scripts: [{ type: 'application/ld+json', children: JSON.stringify(organization) }] }),
   component: Page,
 });
 

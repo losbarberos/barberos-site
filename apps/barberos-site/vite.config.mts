@@ -15,6 +15,22 @@ const pages = [
   '/running-course-v1/terms-and-conditions',
 ];
 
+// `sitemap.xml` lists the pages of the site itself: the `running-course-v1/*` policies of the separate app are left out.
+const sitemapPages = pages.filter(path => !path.startsWith('/running-course-v1/'));
+
+// Same URLs as the canonical links of `src/services/seo.ts` (not imported: the config must stay loadable as native ESM).
+const canonicalUrl = (path: string) => `https://barberos.fr${path.endsWith('/') ? path : `${path}/`}`;
+
+const sitemap = (): Plugin => ({
+  name: 'barberos:sitemap',
+  applyToEnvironment: environment => environment.name === 'client',
+  generateBundle() {
+    const urls = sitemapPages.map(path => `  <url>\n    <loc>${canonicalUrl(path)}</loc>\n  </url>\n`).join('');
+    const source = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}</urlset>\n`;
+    this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source });
+  },
+});
+
 // The workspace package.json has no `"type": "module"`, so Vite names the ESM server bundle `server.mjs`, while the
 // pre-render step imports `server.js`. Emit `server.js` and mark the server output folder as ESM.
 const esmServerOutput = (): Plugin => ({
@@ -42,5 +58,6 @@ export default defineConfig({
     }),
     viteReact(),
     esmServerOutput(),
+    sitemap(),
   ],
 });

@@ -1,7 +1,14 @@
+import { pageHead } from '@/services/seo';
 import { createFileRoute, Link } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/running-course-v1/privacy-policy')({
-  head: () => ({ meta: [{ title: 'Barberos — Privacy Policy' }] }),
+  head: () =>
+    pageHead({
+      path: '/running-course-v1/privacy-policy',
+      title: 'Barberos — Privacy Policy',
+      description: 'Privacy policy of a mobile app published by Barberos.',
+      locale: 'en_US',
+    }),
   component: Page,
 });
 

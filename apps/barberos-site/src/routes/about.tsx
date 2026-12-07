@@ -1,7 +1,14 @@
+import { pageHead } from '@/services/seo';
 import { createFileRoute } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/about')({
-  head: () => ({ meta: [{ title: 'Barberos — À propos' }] }),
+  head: () =>
+    pageHead({
+      path: '/about',
+      title: 'Barberos — À propos',
+      description:
+        'Une équipe passionnée, forte de plus de 15 ans d’expérience dans le développement d’applications Web complexes, performantes et résilientes.',
+    }),
   component: Page,
 });
 

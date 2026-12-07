@@ -1,7 +1,14 @@
+import { pageHead } from '@/services/seo';
 import { createFileRoute, Link } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/running-course-v1/terms-and-conditions')({
-  head: () => ({ meta: [{ title: 'Barberos — Terms and Conditions' }] }),
+  head: () =>
+    pageHead({
+      path: '/running-course-v1/terms-and-conditions',
+      title: 'Barberos — Terms and Conditions',
+      description: 'Terms and conditions of a mobile app published by Barberos.',
+      locale: 'en_US',
+    }),
   component: Page,
 });
 
