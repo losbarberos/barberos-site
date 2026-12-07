@@ -15,7 +15,7 @@ function Page() {
   return (
     <>
       <h1>Mentions légales</h1>
-      <p className="notice">En vigueur au 27/03/2023</p>
+      <p className="notice">En vigueur au 07/12/2026</p>
       <p>
         Conformément aux dispositions des Articles 6-III et 19 de la Loi n°2004-575 du 21 juin 2004 pour la Confiance dans l’économie
         numérique, dite L.C.E.N., il est porté à la connaissance des Utilisateurs du site <a href="https://barberos.fr">barberos.fr</a> les
