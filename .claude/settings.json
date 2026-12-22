@@ -5,10 +5,18 @@
         "source": "github",
         "repo": "nrwl/nx-ai-agents-config"
       }
+    },
+    "barberos": {
+      "source": {
+        "source": "github",
+        "repo": "losbarberos/ai-os"
+      }
     }
   },
   "enabledPlugins": {
-    "nx@nx-claude-plugins": true
+    "nx@nx-claude-plugins": true,
+    "core@barberos": true,
+    "code@barberos": true
   },
   "permissions": {
     "allow": [

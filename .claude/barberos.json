@@ -1,0 +1,6 @@
+{
+  "autonomy": 1,
+  "github": { "repo": "losbarberos/barberos-site" },
+  "checks": { "agent": "check-runner" },
+  "git": { "mainBranch": "main", "coAuthoredBy": false }
+}
