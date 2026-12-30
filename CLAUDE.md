@@ -98,6 +98,9 @@ checks pull requests and `main`.
 - Conventional commits, as in the history: `feat(header): …`, `fix: …`, `chore: …`, `build: …`, `ci: …`.
 - Commit messages have no `Co-Authored-By` trailer.
 - GitHub issues (title and body) are written in French.
+- The issue templates (`.github/ISSUE_TEMPLATE/`, in French) and the pull request template (in English) come from the
+  `code` plugin and are updated with `/code:sync-templates`, which keeps what was adapted here.
+  `.claude/barberos-templates.json` records the plugin's text they come from: never edit it by hand.
 - Keep `lint`, `test`, `typecheck` (`build` runs it), `build` and `format:check` green before proposing a commit.
 - The **CI** workflow (`.github/workflows/ci.yml`) runs `lint`, `test`, `typecheck` and `build` (one step each, through
   `nx run-many`) on every pull request and every push to `main`. It does not run `format:check`. It uses the Nx Cloud
