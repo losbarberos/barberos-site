@@ -92,8 +92,9 @@ checks pull requests and `main`.
 
 - The BarberOS plugins (`core` and `code`, from the private `losbarberos/ai-os` marketplace) are enabled in
   `.claude/settings.json` and add shared rules, skills and agents; `.claude/barberos.json` holds this project's settings
-  for them. This project overrides two of their conventions: branches and commit subjects carry no issue number (see
-  below), and the review goes through the local `code-reviewer` agent, not `code:code-reviewer`.
+  for them. `github.sessionCost` is on: a hook adds the estimated cost of the sessions to their pull request, publicly
+  since the repository is public. This project overrides two of their conventions: branches and commit subjects carry
+  no issue number (see below), and the review goes through the local `code-reviewer` agent, not `code:code-reviewer`.
 - Branch from `main`: `feat/<topic>`, `fix/<topic>`.
 - Conventional commits, as in the history: `feat(header): …`, `fix: …`, `chore: …`, `build: …`, `ci: …`.
 - Commit messages have no `Co-Authored-By` trailer.
